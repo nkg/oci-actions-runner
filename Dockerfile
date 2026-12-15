@@ -13,7 +13,7 @@
 
 FROM debian:13-slim AS builder
 
-ARG RUNNER_VERSION=2.338.2
+ARG RUNNER_VERSION=2.339.0
 # NO DEFAULT, deliberately. BuildKit supplies TARGETARCH automatically, but
 # it does NOT override an explicit default — `ARG TARGETARCH=amd64` yields
 # "amd64" even when building for linux/arm64. This carried a default until
@@ -43,8 +43,8 @@ ARG TARGETARCH
 # 2.336.0, GitHub self-updating it to 2.337.0, one stranded alloc out of
 # three. A lagging pin here is not a stale dependency, it is wasted
 # capacity on every single job.
-ARG RUNNER_SHA256_AMD64=baebf204307bac6193480852732f0aba2ae97b6c5597c244f4d5558390147c40
-ARG RUNNER_SHA256_ARM64=670adb2f268fe21dcbb58b3db0e0aa9d5b3bddfe2c651481336e561ff86de945
+ARG RUNNER_SHA256_AMD64=f0838d46be1acab720e7d01fdb60ff7b3b5b6c763c3de9d045aadfcbbb4a1599
+ARG RUNNER_SHA256_ARM64=e129f0ffb318df105d5bfe077981e1e064fda500be5e9f115574f490d0e21429
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -119,7 +119,7 @@ FROM debian:13-slim
 # Set pipefail so `curl ... | gpg --dearmor` failures propagate.
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG RUNNER_VERSION=2.338.2
+ARG RUNNER_VERSION=2.339.0
 LABEL org.opencontainers.image.title="oci-actions-runner"
 LABEL org.opencontainers.image.description="Minimal Debian + GitHub Actions runner + docker CLI"
 LABEL org.opencontainers.image.source="https://github.com/nkg/oci-actions-runner"
